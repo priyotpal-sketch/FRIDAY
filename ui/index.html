@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>FRIDAY · Desktop assistant</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="friday.css" />
+    <script src="orb.js" defer></script>
+    <script src="voice.js" defer></script>
+    <script src="providers.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand"><img src="/mark.svg" alt="" width="33" height="33" />FRIDAY</div>
+      <button id="new" class="new" data-action="new">
+        <i data-icon="Plus"></i> New chat <kbd>Ctrl I</kbd>
+      </button>
+      <div class="navtitle">WORKSPACE</div>
+      <nav id="nav"></nav>
+      <div class="navtitle">PERSONAL</div>
+      <nav id="personal"></nav>
+      <div class="bottom">
+        <button data-action="help"><i data-icon="CircleHelp"></i> Command guide</button
+        ><button data-page="settings"><i data-icon="Settings"></i> Settings</button>
+        <div class="device">
+          <span class="square"><i data-icon="Laptop"></i></span>
+          <div><strong>This PC</strong><small id="device">Local session</small></div>
+          <span class="light"></span>
+        </div>
+      </div>
+    </aside>
+    <button class="veil" data-action="sidebar" aria-label="Close navigation"></button>
+    <main>
+      <header>
+        <button class="plain" data-action="sidebar" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <i data-icon="PanelLeft"></i></button
+        ><span class="divider"></span><b id="section">Assistant</b>
+        <div class="headerRight">
+          <span id="clock"></span
+          ><button
+            class="plain"
+            data-action="sound"
+            title="Toggle spoken replies"
+            aria-label="Toggle spoken replies"
+            id="sound"
+          >
+            <i data-icon="VolumeX"></i></button
+          ><button
+            class="plain"
+            data-page="reminders"
+            id="bell"
+            title="Reminders"
+            aria-label="Reminders"
+          >
+            <i data-icon="Bell"></i>
+          </button>
+        </div>
+      </header>
+      <div id="notice" hidden></div>
+      <section id="home">
+        <div id="intro">
+          <div class="orbwrap"><canvas id="orb" aria-hidden="true"></canvas></div>
+          <h1 id="greeting">How can I help?</h1>
+          <p id="subtitle">Open an app, find a file, or tell me what you need.</p>
+        </div>
+        <div id="thread" role="log" aria-live="polite" hidden></div>
+        <div class="dock">
+          <div id="aiBadge" hidden></div>
+          <div class="compose">
+            <div id="speechBar" hidden>
+              <span class="speechDot"></span>
+              <span id="speechLabel" role="status"></span>
+              <meter id="signal" min="0" max="100" value="0" aria-label="Microphone input level"></meter>
+              <div class="push"></div>
+              <button type="button" id="discard" data-action="discard">Cancel</button>
+            </div>
+            <textarea
+              rows="1"
+              id="input"
+              placeholder="Ask FRIDAY anything…"
+              aria-label="Message FRIDAY"
+              maxlength="3500"
+            ></textarea>
+            <div class="toolbar">
+              <button data-action="mode" id="mode">
+                <i data-icon="Zap"></i> Commands <i data-icon="ChevronDown"></i>
+              </button>
+              <button data-action="screen" id="screen" title="Choose a window or screen">
+                <i data-icon="ScanLine"></i><span>Read screen</span>
+              </button>
+              <div class="push"></div>
+              <button
+                class="plain mic"
+                id="mic"
+                data-action="mic"
+                aria-label="Start voice input"
+                title="Voice input"
+              >
+                <i data-icon="Mic"></i>
+              </button>
+              <button id="send" data-action="send" aria-label="Send command" title="Send">
+                <i data-icon="ArrowUp"></i>
+              </button>
+            </div>
+          </div>
+          <div id="voiceNote" hidden>
+            <span id="voiceFeedback" role="status"></span>
+            <button type="button" hidden id="browserOnce" data-action="browserOnce">
+              Use browser once
+            </button>
+            <button type="button" id="voiceFix" data-action="voiceSettings">Voice settings</button>
+            <button
+              type="button"
+              data-action="clearVoice"
+              class="plain"
+              aria-label="Dismiss voice message"
+            >
+              <i data-icon="X"></i>
+            </button>
+          </div>
+          <div id="quick">
+            <div class="row headrow">
+              <b>Quick launch</b
+              ><button class="small" data-page="apps">All apps <i data-icon="ArrowUpRight"></i></button>
+            </div>
+            <div class="tiles" id="pins"></div>
+          </div>
+        </div>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+    <dialog id="modal"><div id="modalbox"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
