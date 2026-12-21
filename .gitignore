@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+.env*
+.venv/
+*.log
+.DS_Store
+chatgpt.bin
+chatgpt.new
+chatgpt.lock
